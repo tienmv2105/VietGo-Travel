@@ -1,0 +1,11 @@
+const assert = require("assert");
+const { tours, chuyenBay, dinhDangTien } = require("../js/data.js");
+assert.strictEqual(dinhDangTien(2990000), "2.990.000đ");
+assert.strictEqual(dinhDangTien(500), "500đ");
+assert.strictEqual(tours.length, 6);
+assert.deepStrictEqual(tours.map(t => t.gia), [2990000, 5490000, 2490000, 3290000, 4790000, 3590000]);
+assert.ok(chuyenBay.length >= 12 && chuyenBay.length <= 15);
+chuyenBay.forEach(c => { assert.match(c.ngay, /^\d{4}-\d{2}-\d{2}$/); assert.notStrictEqual(c.tu, c.den); });
+assert.strictEqual(new Set(tours.map(t => t.id)).size, 6);
+tours.forEach(t => assert.strictEqual(t.lichTrinh.length, parseInt(t.soNgay)));
+console.log("data.js OK");
