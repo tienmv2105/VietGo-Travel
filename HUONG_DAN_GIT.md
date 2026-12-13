@@ -49,12 +49,10 @@ git commit -m "A: thêm danh sách tour"
 git push
 ```
 Lưu ý:
-- **Commit việc của mình trước khi `git pull`** (hoặc `git pull` ngay từ đầu, trước khi bắt đầu sửa). Nếu Git báo "local changes would be overwritten": `git add <file của mình>` → `git commit` → rồi `git pull` lại.
+- **Luôn `git pull` trước khi bắt đầu sửa** để có code mới nhất của cả nhóm (hoặc commit việc của mình rồi mới `git pull`). Nếu Git báo "local changes would be overwritten": `git add <file của mình>` → `git commit` → rồi `git pull` lại.
 - **Không tự chạy** `git reset --hard`, `git checkout .` hay `git stash`: chúng có thể xóa mất việc của bạn. Hỏi trưởng nhóm trước.
-- Chạy `git status` trước `git add` để chắc chắn chỉ có file của mình.
-- **Luôn `git pull` trước khi bắt đầu sửa** để có code mới nhất của cả nhóm.
 - **KHÔNG dùng `git add .`** (nó thêm cả file rác, file của người khác). Chỉ `git add` đúng file mình sửa.
-- Xem mình đã sửa gì: `git status`.
+- Chạy `git status` trước `git add` để xem mình đã sửa gì và chắc chắn chỉ có file của mình.
 
 ---
 
@@ -65,9 +63,9 @@ Lưu ý:
 | Bạn (trưởng nhóm) | khung, header, footer | `css/chung.css` | `js/data.js`, `js/ban.js` |
 | A | section `trang-chu`, `gioi-thieu`, `tour`, `lien-he` | `css/a.css` | `js/a.js` |
 | B | section `chuyen-bay`, `don-cua-toi` | `css/b.css` | `js/b.js` |
-| C | section `dat-tour` + chatbot | `css/c.css` | `js/c.js` |
+| C | section `dat-tour` + khối chatbot `#chat-hop` (nằm dưới `</main>`) | `css/c.css` | `js/c.js` |
 
-Quy tắc: **chỉ sửa trong section của mình** ở `index.html` (có comment "PHẦN CỦA ..."). Không sửa file của người khác; cần đổi gì thì nhắn trưởng nhóm.
+Quy tắc: **chỉ sửa trong section của mình** ở `index.html` (có comment "PHẦN CỦA ..."). **Mọi thứ trong section của bạn là của bạn, kể cả tiêu đề `h2`.** C còn có khối `<div id="chat-hop">` (chatbot) dưới `</main>`. Không sửa file của người khác; muốn đổi thứ của người khác thì nhắn người phụ trách phần đó (không chắc thì hỏi trưởng nhóm).
 
 ### Quy ước đặt tên (tiền tố) để không trùng
 | Người | Tiền tố class/id |
@@ -78,6 +76,8 @@ Quy tắc: **chỉ sửa trong section của mình** ở `index.html` (có comme
 | C | `dat-`, `chat-` |
 
 Ví dụ: A viết `.tour-the`, B viết `.bay-ket-qua`, C viết `.chat-hop`.
+
+**Tên hàm/biến JS toàn cục cũng theo phần của mình** (vd A: `veTheTour`, B: `timChuyenBay`, C: `datTour`). **Không dùng lại** tên của trưởng nhóm: `tours`, `chuyenBay`, `dinhDangTien`, `them0`, `chuoiThoiGian`, `capNhatDongHo`. Lý do: mọi file JS dùng chung một phạm vi toàn cục, trùng tên `const`/`let` → lỗi, cả file ngừng chạy.
 
 ### Lớp dùng chung (chỉ có trong `chung.css`)
 `.nut`, `.loi`, `.khung`, `.tieu-de-muc` và style chung cho `input, select, textarea` đã có sẵn. **Đừng viết lại** trong `a.css`, `b.css`, `c.css`; cứ dùng class đó trong HTML.
@@ -121,6 +121,11 @@ Thấy lạ, sợ làm hỏng, hoặc không hiểu thông báo: **dừng lại 
 
 ### 6.4. Không commit file khóa của Excel/LibreOffice
 File bắt đầu bằng `.~` hoặc `~$` (vd `.~lock.abc.xlsx#`, `~$abc.xlsx`) là file khóa tạm khi đang mở. **Không `git add` chúng**. Vì mình chỉ `git add` đúng file của mình nên sẽ không dính.
+
+---
+
+### 6.5. File `.gitignore`
+Repo có sẵn `.gitignore` để Git bỏ qua file khóa `.~*`, `~$*`, file `.DS_Store` và thư mục `.superpowers/`.
 
 ---
 

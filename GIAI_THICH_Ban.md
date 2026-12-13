@@ -45,12 +45,15 @@ Phần của mình gồm 4 file: `index.html` (khung, header, footer), `css/chun
 | `don-cua-toi` | B |
 | `lien-he` | A |
 
-Mỗi section có dạng `<section id="..."><div class="khung"><h2 class="tieu-de-muc">...`. **Không đổi id**, vì menu, footer và code của A/B/C đều dùng. `ban.js` cũng dùng `gioi-thieu` cho nút 🔊.
+Mỗi section có dạng `<section id="...">` + comment "PHẦN CỦA ..." + `<div class="khung"><h2 class="tieu-de-muc">...`. **Không đổi id**, vì menu, footer và code của A/B/C đều dùng. `ban.js` cũng dùng `gioi-thieu` cho nút 🔊.
 
-## 1.4. Footer
+## 1.4. Khối chatbot của C
+Giữa `</main>` và `<footer>` có `<div id="chat-hop"></div>` kèm comment "PHẦN CỦA C". Đây là chỗ để C làm nút 💬 + khung chat; C chỉ sửa trong khối này.
+
+## 1.5. Footer
 `<footer class="ft-footer">`: dòng bản quyền + lặp lại 7 link menu. Tiền tố `ft-`.
 
-## 1.5. Thứ tự nạp script (cuối `<body>`)
+## 1.6. Thứ tự nạp script (cuối `<body>`)
 ```html
 <script src="js/data.js"></script>
 <script src="js/ban.js"></script>
@@ -283,6 +286,8 @@ for (let i = 0; i < dsLink.length; i++) {
 | `chuyenBay` | `data.js` | mảng chuyến bay | B (tra cứu) |
 | `dinhDangTien(so)` | `data.js` | số → `"2.990.000đ"` | A, B, C |
 
+**Cảnh báo:** các file JS dùng chung một phạm vi toàn cục. Tên của mình là `tours`, `chuyenBay`, `dinhDangTien`, `them0`, `chuoiThoiGian`, `capNhatDongHo`; A, B, C **không được đặt trùng** (trùng `const`/`let` → lỗi, cả file ngừng chạy) và phải đặt tên theo phần của mình (vd `veTheTour`, `timChuyenBay`, `datTour`).
+
 7 id section: `trang-chu`, `gioi-thieu`, `tour`, `chuyen-bay`, `dat-tour`, `don-cua-toi`, `lien-he`.
 
 ---
@@ -337,8 +342,8 @@ Có lỗi thì Node in `AssertionError` và dừng.
    - Đồng hồ: `capNhatDongHo()` + `setInterval(capNhatDongHo, 1000)`.
    - Đổi màu: `(viTriMau + 1) % dsMau.length` + `style.setProperty("--mau-nen", ...)`.
    - Tối/sáng: `classList.toggle("toi")` + `removeProperty` khi bật tối.
-   - Đọc: `getSelection` + `SpeechSynthesisUtterance` + `lang = "vi-VN"` + `speak`.
-   - Menu: `classList.toggle("mo")`.
+   - Đọc: kiểm tra `"speechSynthesis" in window`, không có thì `alert` rồi `return`; nếu `speechSynthesis.speaking` thì `cancel()` rồi `return`; còn lại `getSelection` + `SpeechSynthesisUtterance` + `lang = "vi-VN"` + `speak`.
+   - Menu: `classList.toggle("mo")`, rồi vòng `for` qua các link trong menu, bấm link thì `classList.remove("mo")`.
 5. Chạy `node tests/kiemtra_ban.js`, phải thấy `data.js OK` và `ban.js OK`; rồi mở `index.html` bấm thử từng nút.
 
 ## Tự kiểm tra (trả lời được hết là ổn)

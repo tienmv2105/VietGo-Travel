@@ -3,6 +3,7 @@
 /* Biến màu: đổi ở đây là đổi cả trang */
 :root {
     --mau-chinh: #1f6fb2;
+    --mau-nut: #1f6fb2; /* nền nút + footer (chữ trắng), giữ nguyên ở chế độ tối */
     --mau-nen: #f4f8fb;
     --mau-chu: #222222;
     --mau-the: #ffffff;
@@ -10,6 +11,7 @@
 
 /* Chế độ tối: ban.js thêm class "toi" vào body */
 body.toi {
+    --mau-chinh: #5aa3e0; /* xanh sáng hơn để chữ/link rõ trên nền tối */
     --mau-nen: #1b1f27;
     --mau-chu: #e8e8e8;
     --mau-the: #2a303b;
@@ -45,7 +47,7 @@ body {
 }
 
 .nut {
-    background: var(--mau-chinh);
+    background: var(--mau-nut);
     color: #ffffff;
     border: none;
     padding: 8px 14px;
@@ -139,7 +141,7 @@ section {
 
 /* ----- Footer ----- */
 .ft-footer {
-    background: var(--mau-chinh);
+    background: var(--mau-nut);
     color: #ffffff;
     text-align: center;
     padding: 20px 0;
