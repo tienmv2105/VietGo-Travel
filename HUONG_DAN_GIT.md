@@ -12,7 +12,9 @@ Việc đầu tiên: mở email mời cộng tác (collaborator invite) từ Git
 ```
 git config --global user.name "Tên của bạn"
 git config --global user.email "email@cua-ban.com"
+git config --global pull.rebase false
 ```
+(Dòng `pull.rebase false` giúp `git pull` không bị hỏi cách gộp khi hai người cùng push.)
 3. Đăng nhập GitHub, chọn một trong hai cách:
    - Cách dễ: cài GitHub CLI rồi chạy `gh auth login`, làm theo hướng dẫn trên màn hình.
    - Hoặc dùng HTTPS + token: khi `git clone` hỏi mật khẩu thì dán **Personal Access Token** (tạo ở GitHub → Settings → Developer settings → Personal access tokens), không dùng mật khẩu tài khoản.
@@ -47,6 +49,9 @@ git commit -m "A: thêm danh sách tour"
 git push
 ```
 Lưu ý:
+- **Commit việc của mình trước khi `git pull`** (hoặc `git pull` ngay từ đầu, trước khi bắt đầu sửa). Nếu Git báo "local changes would be overwritten": `git add <file của mình>` → `git commit` → rồi `git pull` lại.
+- **Không tự chạy** `git reset --hard`, `git checkout .` hay `git stash`: chúng có thể xóa mất việc của bạn. Hỏi trưởng nhóm trước.
+- Chạy `git status` trước `git add` để chắc chắn chỉ có file của mình.
 - **Luôn `git pull` trước khi bắt đầu sửa** để có code mới nhất của cả nhóm.
 - **KHÔNG dùng `git add .`** (nó thêm cả file rác, file của người khác). Chỉ `git add` đúng file mình sửa.
 - Xem mình đã sửa gì: `git status`.
@@ -84,9 +89,10 @@ Ví dụ: A viết `.tour-the`, B viết `.bay-ket-qua`, C viết `.chat-hop`.
 ### 6.1. `git push` bị từ chối (rejected)
 Có người đã push trước bạn. Làm:
 ```
-git pull
+git pull --no-edit
 git push
 ```
+Nếu vẫn mở ra một trình soạn thảo (vim), gõ `:wq` rồi Enter. Nếu `git pull` báo `CONFLICT` thì làm theo mục 6.2.
 
 ### 6.2. Xung đột (conflict) ở `index.html`
 Xảy ra khi hai người cùng sửa một chỗ. Sau `git pull`, Git báo `CONFLICT` và đánh dấu trong file:
@@ -113,8 +119,8 @@ git push
 ### 6.3. Không chắc thì hỏi
 Thấy lạ, sợ làm hỏng, hoặc không hiểu thông báo: **dừng lại và nhắn trưởng nhóm**, đừng thử bừa (đặc biệt đừng `git push --force`).
 
-### 6.4. Không commit file khóa của Excel
-File dạng `.~*.xlsx` (vd `.~lock.abc.xlsx`) là file tạm khi mở Excel. **Không `git add` chúng**. Vì mình chỉ `git add` đúng file của mình nên sẽ không dính.
+### 6.4. Không commit file khóa của Excel/LibreOffice
+File bắt đầu bằng `.~` hoặc `~$` (vd `.~lock.abc.xlsx#`, `~$abc.xlsx`) là file khóa tạm khi đang mở. **Không `git add` chúng**. Vì mình chỉ `git add` đúng file của mình nên sẽ không dính.
 
 ---
 

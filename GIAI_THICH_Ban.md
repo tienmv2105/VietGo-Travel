@@ -30,7 +30,7 @@ Phần của mình gồm 4 file: `index.html` (khung, header, footer), `css/chun
 <button id="hd-nut-menu" ...>   <!-- ☰ -->
 ```
 - `id` để JS tìm bằng `getElementById`. Class `hd-` là tiền tố của mình (tránh trùng với A, B, C).
-- Mỗi nút có `<span class="hd-chu">`: chữ đi kèm emoji, điện thoại sẽ ẩn chữ (xem phần CSS).
+- Mỗi nút (trừ nút ☰) có `<span class="hd-chu">`: chữ đi kèm emoji, điện thoại sẽ ẩn chữ (xem phần CSS).
 - `aria-label`, `title`: cho trình đọc màn hình và tooltip khi chỉ chuột vào.
 - Link menu dạng `href="#tour"`: nhảy tới phần tử có `id="tour"`.
 
