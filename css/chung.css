@@ -52,6 +52,7 @@ body {
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
+    white-space: nowrap;
     transition: transform 0.2s, background 0.2s;
 }
 
@@ -76,7 +77,7 @@ input, select, textarea {
 /* ----- Section ----- */
 section {
     padding: 50px 0;
-    scroll-margin-top: 70px; /* để header cố định không che tiêu đề */
+    scroll-margin-top: 110px; /* header có thể cao 2 dòng nên chừa dư */
 }
 
 /* ----- Header ----- */
@@ -92,7 +93,8 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    flex-wrap: wrap; /* màn hình vừa: thanh header tự xuống dòng thay vì vỡ chữ */
+    gap: 8px 15px;
     min-height: 60px;
 }
 
@@ -109,7 +111,9 @@ section {
     gap: 14px;
 }
 
+/* link menu không bị ngắt thành 2 dòng */
 .hd-menu a {
+    white-space: nowrap;
     color: var(--mau-chu);
     text-decoration: none;
 }
@@ -152,8 +156,9 @@ section {
         padding: 0 12px;
     }
 
-    .hd-thanh {
-        flex-wrap: wrap;
+    /* điện thoại: nút công cụ chỉ hiện emoji, ẩn chữ cho gọn */
+    .hd-chu {
+        display: none;
     }
 
     #hd-nut-menu {
