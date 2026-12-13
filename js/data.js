@@ -4,7 +4,7 @@
 const tours = [
   {
     id: "DL01", ten: "Đà Lạt – Thành phố ngàn hoa", diaDiem: "Đà Lạt",
-    soNgay: "3N2Đ", gia: 2990000, mau: "#7cb342",
+    soNgay: "3N2Đ", gia: 2990000, mau: "#558b2f",
     moTa: "Săn mây, đồi chè, chợ đêm Đà Lạt.",
     lichTrinh: [
       "Ngày 1: Đón sân bay, tham quan Quảng trường Lâm Viên, chợ đêm.",
@@ -69,18 +69,19 @@ const tours = [
 const chuyenBay = [
   { ma: "VN201", hang: "Vietnam Airlines", tu: "Hồ Chí Minh", den: "Hà Nội", ngay: "2026-12-20", gio: "08:00", gia: 1590000 },
   { ma: "VJ123", hang: "Vietjet Air", tu: "Hồ Chí Minh", den: "Hà Nội", ngay: "2026-12-20", gio: "14:30", gia: 1190000 },
-  { ma: "QH301", hang: "Bamboo Airways", tu: "Hồ Chí Minh", den: "Hà Nội", ngay: "2026-12-25", gio: "19:15", gia: 1390000 },
   { ma: "VN202", hang: "Vietnam Airlines", tu: "Hà Nội", den: "Hồ Chí Minh", ngay: "2026-12-20", gio: "10:45", gia: 1650000 },
   { ma: "VJ124", hang: "Vietjet Air", tu: "Hà Nội", den: "Hồ Chí Minh", ngay: "2026-12-27", gio: "17:20", gia: 1250000 },
   { ma: "VN130", hang: "Vietnam Airlines", tu: "Hồ Chí Minh", den: "Đà Nẵng", ngay: "2026-12-22", gio: "07:30", gia: 1290000 },
-  { ma: "VJ640", hang: "Vietjet Air", tu: "Đà Nẵng", den: "Hồ Chí Minh", ngay: "2026-12-29", gio: "20:10", gia: 990000 },
-  { ma: "QH215", hang: "Bamboo Airways", tu: "Hà Nội", den: "Đà Nẵng", ngay: "2026-12-30", gio: "09:05", gia: 1100000 },
+  { ma: "QH215", hang: "Bamboo Airways", tu: "Hồ Chí Minh", den: "Đà Nẵng", ngay: "2026-12-28", gio: "09:05", gia: 1100000 },
   { ma: "VN1315", hang: "Vietnam Airlines", tu: "Hồ Chí Minh", den: "Phú Quốc", ngay: "2026-12-24", gio: "06:45", gia: 1490000 },
-  { ma: "VJ391", hang: "Vietjet Air", tu: "Phú Quốc", den: "Hồ Chí Minh", ngay: "2026-12-31", gio: "16:00", gia: 890000 },
+  { ma: "VJ391", hang: "Vietjet Air", tu: "Hồ Chí Minh", den: "Phú Quốc", ngay: "2026-12-26", gio: "16:00", gia: 890000 },
   { ma: "VJ720", hang: "Vietjet Air", tu: "Hồ Chí Minh", den: "Nha Trang", ngay: "2027-01-03", gio: "11:25", gia: 850000 },
-  { ma: "QH172", hang: "Bamboo Airways", tu: "Hà Nội", den: "Nha Trang", ngay: "2027-01-05", gio: "13:40", gia: 2150000 },
+  { ma: "QH172", hang: "Bamboo Airways", tu: "Hồ Chí Minh", den: "Nha Trang", ngay: "2027-01-05", gio: "13:40", gia: 950000 },
   { ma: "VN1550", hang: "Vietnam Airlines", tu: "Hồ Chí Minh", den: "Đà Lạt", ngay: "2027-01-08", gio: "15:50", gia: 1050000 },
-  { ma: "VJ148", hang: "Vietjet Air", tu: "Đà Nẵng", den: "Hà Nội", ngay: "2027-01-10", gio: "18:30", gia: 1180000 }
+  { ma: "VJ148", hang: "Vietjet Air", tu: "Hồ Chí Minh", den: "Đà Lạt", ngay: "2027-01-09", gio: "18:30", gia: 850000 },
+  { ma: "VJ640", hang: "Vietjet Air", tu: "Đà Nẵng", den: "Hà Nội", ngay: "2027-01-10", gio: "20:10", gia: 1180000 },
+  { ma: "QH301", hang: "Bamboo Airways", tu: "Phú Quốc", den: "Hồ Chí Minh", ngay: "2026-12-31", gio: "19:15", gia: 990000 },
+  { ma: "VN161", hang: "Vietnam Airlines", tu: "Hà Nội", den: "Đà Nẵng", ngay: "2026-12-30", gio: "09:30", gia: 1450000 }
 ];
 
 // Đổi số thành chuỗi tiền: 2990000 -> "2.990.000đ"
