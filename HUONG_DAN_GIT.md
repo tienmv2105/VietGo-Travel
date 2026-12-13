@@ -60,7 +60,7 @@ Lưu ý:
 
 | Người | `index.html` | CSS | JS |
 |---|---|---|---|
-| Bạn (trưởng nhóm) | khung, header, footer | `css/chung.css` | `js/data.js`, `js/ban.js` |
+| Tiến (trưởng nhóm) | khung, header, footer | `css/chung.css` | `js/data.js`, `js/ban.js` |
 | A | section `trang-chu`, `gioi-thieu`, `tour`, `lien-he` | `css/a.css` | `js/a.js` |
 | B | section `chuyen-bay`, `don-cua-toi` | `css/b.css` | `js/b.js` |
 | C | section `dat-tour` + khối chatbot `#chat-hop` (nằm dưới `</main>`) | `css/c.css` | `js/c.js` |
