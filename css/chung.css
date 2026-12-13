@@ -1,0 +1,173 @@
+/* ===== CSS CHUNG (trưởng nhóm): biến màu, header, footer, lớp dùng chung ===== */
+
+/* Biến màu: đổi ở đây là đổi cả trang */
+:root {
+    --mau-chinh: #1f6fb2;
+    --mau-nen: #f4f8fb;
+    --mau-chu: #222222;
+    --mau-the: #ffffff;
+}
+
+/* Chế độ tối: ban.js thêm class "toi" vào body */
+body.toi {
+    --mau-nen: #1b1f27;
+    --mau-chu: #e8e8e8;
+    --mau-the: #2a303b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth; /* cuộn mượt khi bấm menu */
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--mau-nen);
+    color: var(--mau-chu);
+    line-height: 1.6;
+}
+
+/* ----- Lớp dùng chung ----- */
+.khung {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.tieu-de-muc {
+    color: var(--mau-chinh);
+    text-align: center;
+    margin: 0 0 20px;
+}
+
+.nut {
+    background: var(--mau-chinh);
+    color: #ffffff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.nut:hover {
+    background: #174f80;
+    transform: translateY(-2px);
+}
+
+.loi {
+    color: #d32f2f;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    padding: 8px;
+    border: 1px solid #aaaaaa;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+/* ----- Section ----- */
+section {
+    padding: 50px 0;
+    scroll-margin-top: 70px; /* để header cố định không che tiêu đề */
+}
+
+/* ----- Header ----- */
+.hd-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--mau-the);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.hd-thanh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 60px;
+}
+
+.hd-logo {
+    font-weight: bold;
+    font-size: 20px;
+    color: var(--mau-chinh);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hd-menu {
+    display: flex;
+    gap: 14px;
+}
+
+.hd-menu a {
+    color: var(--mau-chu);
+    text-decoration: none;
+}
+
+.hd-menu a:hover {
+    color: var(--mau-chinh);
+}
+
+.hd-cong-cu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hd-dong-ho {
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+#hd-nut-menu {
+    display: none; /* chỉ hiện trên điện thoại */
+}
+
+/* ----- Footer ----- */
+.ft-footer {
+    background: var(--mau-chinh);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.ft-menu a {
+    color: #ffffff;
+    margin: 0 8px;
+}
+
+/* ----- Điện thoại (một mốc duy nhất) ----- */
+@media (max-width: 768px) {
+    .khung {
+        padding: 0 12px;
+    }
+
+    .hd-thanh {
+        flex-wrap: wrap;
+    }
+
+    #hd-nut-menu {
+        display: inline-block;
+    }
+
+    /* menu ẩn, bấm ☰ thì ban.js thêm class "mo" để hiện dọc */
+    .hd-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hd-menu.mo {
+        display: flex;
+    }
+}
