@@ -1,4 +1,4 @@
-// ban.js - đồng hồ, đổi màu nền, chế độ tối, đọc văn bản, menu điện thoại
+// Tien.js - đồng hồ, đổi màu nền, chế độ tối, đọc văn bản, menu điện thoại
 
 // Thêm số 0 phía trước nếu chỉ có 1 chữ số (5 -> "05")
 function them0(so) {
