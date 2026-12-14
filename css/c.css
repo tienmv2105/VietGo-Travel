@@ -1,1 +1,30 @@
-/* PHẦN CỦA C: chỉ sửa file này cho dat-tour và chatbot */
+/* DON: chỉ sửa file này cho dat-tour và chatbot */
+.khung {
+    display: flex;
+    width: 700px;
+    flex-wrap: wrap;
+    gap: 30px;
+    align-items: center;
+}
+.khung h2 {
+    width: 600px;
+}
+.khung .container-button {
+    width: 600px;
+}
+
+#thong-tin-tour {
+    border: #1f6fb2 solid;
+    border-radius: 10px;
+    width: 300px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    grid-auto-rows: 50px;
+}
+#thong-tin-tour div {
+    display: inline;
+    margin: 5px;
+    vertical-align: middle;
+}
