@@ -8,7 +8,7 @@ Read this file first; open other files only for the part you are touching.
 
 | Owner | index.html | CSS | JS | Class/id prefix |
 |---|---|---|---|---|
-| Tiến (lead, "Bạn") | header, footer, skeleton | `css/chung.css` | `js/data.js`, lead JS (`js/ban.js`, being renamed to `js/Tien.js`) | `hd-`, `ft-` |
+| Tiến (lead, "Bạn") | header, footer, skeleton | `css/chung.css` | `js/data.js`, lead JS (`js/Tien.js`) | `hd-`, `ft-` |
 | A | `#trang-chu` `#gioi-thieu` `#tour` `#lien-he` | `css/a.css` | `js/a.js` | `bia-` `gt-` `tour-` `lh-` |
 | B | `#chuyen-bay` `#don-cua-toi` | `css/b.css` | `js/b.js` | `bay-` `don-` |
 | C | `#dat-tour` + `<div id="chat-hop">` (after `</main>`) | `css/c.css` | `js/c.js` | `dat-` `chat-` |
@@ -39,7 +39,6 @@ Clock `#hd-dong-ho` (setInterval 1s, hand-built string, no toLocaleString) · co
 
 ## Status (2026-12-13)
 Done: skeleton, chung.css, data.js, lead JS, tests. `a/b/c.css|js` are 1-line stubs — A/B/C not started.
-Open: rename ban.js → Tien.js is half done — `index.html` still loads `js/ban.js` and `tests/kiemtra_Tien.js` still requires `../js/ban.js`.
 
 ## Test
 `node tests/kiemtra_Tien.js` (plain `assert`, prints `data.js OK` / `ban.js OK`). UI: open `index.html` in a browser, check desktop + ≤768px.

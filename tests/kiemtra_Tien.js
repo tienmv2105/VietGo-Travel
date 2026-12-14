@@ -18,7 +18,7 @@ assert.strictEqual(dinhDangTien(0), "0đ");
 assert.strictEqual(dinhDangTien(1000), "1.000đ");
 tours.forEach(t => assert.match(t.mau, /^#[0-9a-f]{6}$/i));
 console.log("data.js OK");
-const { chuoiThoiGian } = require("../js/ban.js");
+const { chuoiThoiGian } = require("../js/Tien.js");
 assert.strictEqual(chuoiThoiGian(new Date(2026, 11, 21, 9, 5, 3)), "09:05:03 – Thứ Hai, 21/12/2026");
 assert.strictEqual(chuoiThoiGian(new Date(2026, 11, 20, 23, 59, 59)), "23:59:59 – Chủ nhật, 20/12/2026");
 console.log("ban.js OK");
