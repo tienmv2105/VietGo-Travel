@@ -1,29 +1,53 @@
 /* DON: chỉ sửa file này cho dat-tour và chatbot */
 #dat-tour .khung {
     display: flex;
-    width: 700px;
+    width: 750px;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 20px;
+    padding: 20px;
     align-items: center;
 }
 #dat-tour .khung h2 {
-    width: 600px;
+    width: 650px;
 }
 #dat-tour .khung .container-button {
-    width: 600px;
+    width: 650px;
+    display: flex;
+    flex-direction: row-reverse;
 }
 
-#thong-tin-tour {
+#dat-tour #thong-tin-tour, #gia-tien {
     border: #1f6fb2 solid;
     border-radius: 10px;
-    width: 300px;
+    height: 160px;
     padding: 5px;
+    align-content: center;
+}
+#dat-tour #thong-tin-tour {
+    width: 360px;
+}
+#dat-tour #thong-tin-tour div {
+    display: inline;
+    margin: 5px;
+    vertical-align: middle;
+}
+#dat-tour #thong-tin-tour form {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    align-items: center;
-    grid-auto-rows: 50px;
+    grid-template-rows: repeat(3, 1fr);
+    row-gap: 10px;
 }
-#thong-tin-tour div {
+#dat-tour #thong-tin-tour select {
+    width: 200px;
+}
+
+#dat-tour #gia-tien {
+    width: 270px;
+    align-items: center;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+}
+#dat-tour #gia-tien div {
     display: inline;
     margin: 5px;
     vertical-align: middle;
