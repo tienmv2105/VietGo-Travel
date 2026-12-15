@@ -74,8 +74,14 @@ if (typeof document !== "undefined") {
   }
 
   // ----- Tô sáng link menu của mục đang xem -----
+  /* Tạo một người canh, đặt tên là theoDoi.
+      Khi có section chạm/rời vạch, 
+      trình duyệt chạy hàm này và đưa danh sách thay đổi vào ds
+  */
   const theoDoi = new IntersectionObserver(function (ds) {
+    // Xét từng section trong danh sách ds, bắt đầu từ số 0
     for (let i = 0; i < ds.length; i++) {
+       // Section này đang chạm vạch thì gắn class "dang-toi", rời vạch thì gỡ ra
       if (ds[i].isIntersecting) {
         for (let j = 0; j < dsLink.length; j++) {
           const dung = dsLink[j].getAttribute("href") === "#" + ds[i].target.id;
