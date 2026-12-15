@@ -1,1 +1,343 @@
 /* PHẦN CỦA A: chỉ sửa file này cho trang-chu, gioi-thieu, tour, lien-he */
+/* Các mục của A không cần cao 100vh như quy định chung */
+#gioi-thieu, #tour, #lien-he {
+    min-height: auto;
+}
+
+/* ===== Trang chủ (ảnh bìa) ===== */
+#trang-chu {
+    padding: 0 0 40px;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    /* bình minh trên biển: nền xanh đậm → xanh ngọc, thêm quầng vàng mờ ở đáy */
+    background:
+        radial-gradient(ellipse at 50% 125%, rgba(242, 176, 30, 0.55), transparent 60%),
+        linear-gradient(175deg, #06323d 0%, #0a7f7d 100%);
+}
+
+/* Dấu bưu điện mờ ở góc phải, chỉ để trang trí */
+#trang-chu::after {
+    content: "";
+    position: absolute;
+    right: 6%;
+    top: 12%;
+    width: 300px;
+    height: 300px;
+    border: 4px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+/* các khối .khung nằm trong section flex nên phải ép rộng đủ */
+#trang-chu > .khung {
+    width: 100%;
+}
+
+.bia-noi-dung {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 70px;
+    padding-bottom: 50px;
+    position: relative;
+    z-index: 1;
+}
+
+.bia-khau-hieu {
+    max-width: 12ch;
+    margin: 0 0 16px;
+    font-size: clamp(2.6rem, 1.4rem + 5vw, 5rem);
+    line-height: 1.08;
+}
+
+.bia-mo-ta {
+    max-width: 52ch;
+    margin: 0 0 26px;
+    font-size: 1.1rem;
+}
+
+.bia-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Nút trên nền gradient: viền trắng, rê chuột thì tô trắng */
+#trang-chu .bia-nut .nut {
+    color: #ffffff;
+    border-color: #ffffff;
+}
+
+#trang-chu .bia-nut .nut:hover {
+    background: #ffffff;
+    color: #06323d;
+}
+
+#trang-chu .bia-nut .bia-nut-chinh {
+    background: var(--mau-nhan);
+    border-color: var(--mau-nhan);
+    color: #1c2b2d;
+}
+
+#trang-chu .bia-nut .bia-nut-chinh:hover {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+/* Hiệu ứng khi tải trang: các phần trượt lên lần lượt */
+@keyframes bia-truot-len {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.bia-khau-hieu { animation: bia-truot-len 0.8s ease-out both; }
+.bia-mo-ta     { animation: bia-truot-len 0.8s ease-out 0.2s both; }
+.bia-nut       { animation: bia-truot-len 0.8s ease-out 0.4s both; }
+
+/* Thanh chọn nhanh tour */
+.bia-nhanh {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    padding: 18px 22px;
+    color: var(--mau-chu);
+    position: relative;
+    z-index: 1;
+}
+
+.bia-nhanh label {
+    font-weight: 600;
+}
+
+.bia-nhanh select {
+    flex: 1 1 240px;
+}
+
+/* ===== Giới thiệu ===== */
+.gt-luoi {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.gt-van-ban p {
+    max-width: 60ch;
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.gt-ly-do {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.gt-ly-do li {
+    margin-bottom: 18px;
+    padding-left: 16px;
+    border-left: 4px solid var(--mau-nhan);
+}
+
+.gt-ly-do strong {
+    display: block;
+    color: var(--mau-chinh);
+}
+
+/* ===== Tour ===== */
+.tour-luoi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start; /* thẻ mở lịch trình không kéo dãn thẻ bên cạnh */
+}
+
+.tour-the {
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tour-the:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+}
+
+/* Khối màu thay ảnh: màu lấy từ dữ liệu, thêm lớp tối dần xuống đáy cho chữ dễ đọc */
+.tour-anh {
+    height: 150px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+}
+
+.tour-ngay {
+    align-self: flex-start;
+    padding: 2px 12px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #1c2b2d;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.tour-dia-diem {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.tour-than {
+    padding: 16px;
+}
+
+.tour-than h3 {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+}
+
+.tour-than p {
+    margin: 0 0 10px;
+}
+
+.tour-mo-ta {
+    min-height: 3.2em; /* chừa sẵn 2 dòng để các thẻ cao bằng nhau */
+}
+
+.tour-gia {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--mau-chinh);
+}
+
+.tour-gia small {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--mau-chu);
+}
+
+.tour-nut {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tour-nut .nut {
+    padding: 6px 16px;
+}
+
+/* Nút "Đặt tour này" tô sẵn màu để nổi hơn nút Xem lịch trình */
+.tour-nut-dat {
+    background: var(--mau-chinh);
+    color: var(--mau-chu-nut);
+}
+
+.tour-lich {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--mau-nen);
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.tour-lich ul {
+    margin: 0 0 10px;
+    padding-left: 18px;
+}
+
+.tour-lich li {
+    margin-bottom: 6px;
+}
+
+.tour-dong {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--mau-chinh);
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* ===== Liên hệ ===== */
+.lh-luoi {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.lh-thong-tin {
+    list-style: none;
+    margin: 0;
+    padding: 24px;
+}
+
+.lh-thong-tin li {
+    margin-bottom: 16px;
+}
+
+.lh-thong-tin li:last-child {
+    margin-bottom: 0;
+}
+
+.lh-thong-tin strong {
+    display: block;
+    color: var(--mau-chinh);
+}
+
+.lh-form {
+    padding: 24px;
+}
+
+.lh-form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.lh-form input,
+.lh-form textarea {
+    width: 100%;
+}
+
+.lh-form .loi {
+    min-height: 22px; /* chừa chỗ sẵn để form không giật khi hiện lỗi */
+    margin: 4px 0 8px;
+}
+
+/* ===== Người dùng chọn giảm chuyển động ===== */
+@media (prefers-reduced-motion: reduce) {
+    .bia-khau-hieu, .bia-mo-ta, .bia-nut { animation: none; }
+    .tour-the { transition: none; }
+}
+
+/* ===== Điện thoại ===== */
+@media (max-width: 768px) {
+    #trang-chu::after {
+        display: none;
+    }
+
+    .gt-luoi,
+    .lh-luoi {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .tour-luoi {
+        grid-template-columns: 1fr; /* 3 cột → 1 cột */
+    }
+
+    .bia-nhanh {
+        padding: 16px;
+    }
+}

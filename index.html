@@ -14,8 +14,24 @@
 
     <!-- HEADER: phần của trưởng nhóm -->
     <header class="hd-header">
+        <!-- Dải trên: đồng hồ + công cụ -->
+        <div class="hd-dai">
+            <div class="khung hd-dai-trong">
+                <span id="hd-dong-ho" class="hd-dong-ho">🕒 --:--:--</span>
+                <div class="hd-cong-cu">
+                    <button id="hd-nut-nghe" class="nut" type="button" title="Nghe" aria-label="Nghe">🔊<span class="hd-chu"> Nghe</span></button>
+                    <button id="hd-nut-mau" class="nut" type="button" title="Đổi màu" aria-label="Đổi màu">🎨<span class="hd-chu"> Đổi màu</span></button>
+                    <button id="hd-nut-toi" class="nut" type="button" title="Tối/Sáng" aria-label="Tối/Sáng">🌙<span class="hd-chu"> Tối/Sáng</span></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thanh chính: logo | menu | nút Đặt tour -->
         <div class="khung hd-thanh">
-            <a href="#trang-chu" class="hd-logo">✈️ VietGo Travel</a>
+            <a href="#trang-chu" class="hd-logo" aria-label="VietGo Travel – về trang chủ">
+                <span class="hd-logo-tem" aria-hidden="true">✈</span>
+                <span>VietGo <small>Travel</small></span>
+            </a>
 
             <nav id="hd-menu" class="hd-menu">
                 <a href="#trang-chu">Trang chủ</a>
@@ -27,22 +43,30 @@
                 <a href="#lien-he">Liên hệ</a>
             </nav>
 
-            <div class="hd-cong-cu">
-                <span id="hd-dong-ho" class="hd-dong-ho">🕒 --:--:--</span>
-                <button id="hd-nut-nghe" class="nut" type="button" title="Nghe" aria-label="Nghe">🔊<span class="hd-chu"> Nghe</span></button>
-                <button id="hd-nut-mau" class="nut" type="button" title="Đổi màu" aria-label="Đổi màu">🎨<span class="hd-chu"> Đổi màu</span></button>
-                <button id="hd-nut-toi" class="nut" type="button" title="Tối/Sáng" aria-label="Tối/Sáng">🌙<span class="hd-chu"> Tối/Sáng</span></button>
-                <button id="hd-nut-menu" class="nut" type="button" title="Menu" aria-label="Menu">☰</button>
-            </div>
+            <a href="#dat-tour" class="nut hd-dat">Đặt tour</a>
+            <button id="hd-nut-menu" class="hd-nut-menu" type="button" title="Menu" aria-label="Menu">☰</button>
         </div>
     </header>
 
     <main>
         <section id="trang-chu">
             <!-- PHẦN CỦA A: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
+            <div class="khung bia-noi-dung">
+                <h1 class="bia-khau-hieu">Việt Nam đẹp lắm, đi thôi!</h1>
+                <p class="bia-mo-ta">Các tour trong nước được chọn sẵn, từ biển Phú Quốc đến mây núi Sapa. Giá rõ ràng, lịch trình từng ngày.</p>
+                <div class="bia-nut">
+                    <a href="#tour" class="nut bia-nut-chinh">Xem tour</a>
+                    <a href="#chuyen-bay" class="nut">Tìm chuyến bay</a>
+                </div>
+            </div>
+
+            <!-- Chọn nhanh một tour rồi nhảy tới form đặt tour -->
             <div class="khung">
-                <h2 class="tieu-de-muc">Trang chủ</h2>
-                <p>Nội dung trang chủ (A sẽ làm).</p>
+                <div class="bia-nhanh the">
+                    <label for="bia-chon-tour">Bạn muốn đi đâu?</label>
+                    <select id="bia-chon-tour"></select>
+                    <button type="button" class="nut" id="bia-nut-dat">Đặt tour này</button>
+                </div>
             </div>
         </section>
 
@@ -50,8 +74,18 @@
             <!-- PHẦN CỦA A: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Giới thiệu</h2>
-                <!-- Đoạn văn dưới đây là tạm, A thay bằng nội dung thật. Nút 🔊 Nghe sẽ đọc đoạn này. -->
-                <p>VietGo Travel là công ty du lịch chuyên tổ chức các tour trong nước. Chúng tôi mang đến những chuyến đi vui vẻ, giá hợp lý và dịch vụ tận tâm. Hãy cùng VietGo khám phá vẻ đẹp của Việt Nam.</p>
+                <!-- Nút 🔊 Nghe đọc cả mục này nên chỉ để chữ -->
+                <div class="gt-luoi">
+                    <div class="gt-van-ban">
+                        <p>VietGo Travel là công ty du lịch chuyên tổ chức các tour trong nước. Chúng tôi mang đến những chuyến đi vui vẻ, giá hợp lý và dịch vụ tận tâm. Hãy cùng VietGo khám phá vẻ đẹp của Việt Nam.</p>
+                        <p>Mỗi tour có lịch trình từng ngày và giá hiển thị ngay trên trang. Bạn có thể đặt tour hoặc tra cứu chuyến bay ngay tại đây.</p>
+                    </div>
+                    <ul class="gt-ly-do">
+                        <li><strong>Giá rõ ràng</strong>Giá mỗi tour ghi ngay trên thẻ, tổng tiền tính theo số người.</li>
+                        <li><strong>Lịch trình từng ngày</strong>Bấm "Xem lịch trình" để biết mỗi ngày đi đâu, làm gì.</li>
+                        <li><strong>Đặt nhanh</strong>Chọn tour, điền thông tin và nhận mã đơn ngay.</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
@@ -59,7 +93,8 @@
             <!-- PHẦN CỦA A: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Tour</h2>
-                <p>Danh sách tour (A sẽ làm).</p>
+                <!-- a.js vẽ các thẻ tour vào đây -->
+                <div id="tour-danh-sach" class="tour-luoi"></div>
             </div>
         </section>
 
@@ -94,7 +129,34 @@
             <!-- PHẦN CỦA A: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Liên hệ</h2>
-                <p>Thông tin liên hệ (A sẽ làm).</p>
+                <div class="lh-luoi">
+                    <!-- Thông tin mẫu: thay bằng thông tin thật của nhóm -->
+                    <ul class="lh-thong-tin the">
+                        <li><strong>Địa chỉ</strong>Quận 1, TP. Hồ Chí Minh</li>
+                        <li><strong>Điện thoại</strong>0900 000 000</li>
+                        <li><strong>Email</strong>xinchao@vietgo.example</li>
+                    </ul>
+
+                    <form id="lh-form" class="lh-form the" novalidate>
+                        <label for="lh-ten">Họ tên</label>
+                        <input id="lh-ten" type="text" autocomplete="name">
+                        <p class="loi" id="lh-loi-ten"></p>
+
+                        <label for="lh-email">Email</label>
+                        <input id="lh-email" type="email" autocomplete="email">
+                        <p class="loi" id="lh-loi-email"></p>
+
+                        <label for="lh-sdt">Số điện thoại</label>
+                        <input id="lh-sdt" type="tel" autocomplete="tel">
+                        <p class="loi" id="lh-loi-sdt"></p>
+
+                        <label for="lh-noidung">Nội dung</label>
+                        <textarea id="lh-noidung" rows="4"></textarea>
+                        <p class="loi" id="lh-loi-noidung"></p>
+
+                        <button type="submit" class="nut">Gửi liên hệ</button>
+                    </form>
+                </div>
             </div>
         </section>
     </main>

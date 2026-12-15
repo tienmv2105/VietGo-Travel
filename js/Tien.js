@@ -101,5 +101,6 @@ if (typeof document !== "undefined") {
   });
 }
 
+
 // Chỉ để node chạy test; trình duyệt không có "module" nên bỏ qua dòng này
 if (typeof module !== "undefined") module.exports = { chuoiThoiGian };

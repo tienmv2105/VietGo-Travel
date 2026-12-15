@@ -1,20 +1,29 @@
-/* ===== CSS CHUNG (trưởng nhóm): biến màu, header, footer, lớp dùng chung ===== */
+/* ===== CSS CHUNG (trưởng nhóm): biến màu, header, footer, lớp dùng chung =====
+   Phong cách tham khảo repo TacticalReader/Travel-Website: nút bo tròn,
+   thẻ bo góc, màu cyan ở chế độ tối. Logo là con tem vàng. */
 
-/* Biến màu: đổi ở đây là đổi cả trang */
+/* Biến màu: đổi ở đây là đổi cả trang (A, B, C cũng dùng lại các biến này) */
 :root {
-    --mau-chinh: #1f6fb2;
-    --mau-nut: #1f6fb2; /* nền nút + footer (chữ trắng), giữ nguyên ở chế độ tối */
-    --mau-nen: #f4f8fb;
-    --mau-chu: #222222;
-    --mau-the: #ffffff;
+    --mau-chinh: #0a7f7d;   /* xanh ngọc: tiêu đề, link, viền nút */
+    --mau-nut: #0b5a5e;     /* nền nút + footer (chữ trắng), giữ nguyên ở chế độ tối */
+    --mau-chu-nut: #ffffff; /* màu chữ của nút khi rê chuột (nút tô màu chính) */
+    --mau-nhan: #f2b01e;    /* vàng: con tem, gạch chân menu, nút lên đầu trang */
+    --mau-nen: #f4f8fb;     /* JS đổi màu nền sẽ ghi đè biến này */
+    --mau-chu: #1c2b2d;
+    --mau-the: #ffffff;     /* nền header, thẻ, ô nhập */
+    --mau-vien: #c9d6d6;    /* viền mảnh */
+    --bo-goc: 14px;         /* độ bo góc của thẻ */
+    --font-chu: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Chế độ tối: ban.js thêm class "toi" vào body */
+/* Chế độ tối: Tien.js thêm class "toi" vào body */
 body.toi {
-    --mau-chinh: #5aa3e0; /* xanh sáng hơn để chữ/link rõ trên nền tối */
-    --mau-nen: #1b1f27;
-    --mau-chu: #e8e8e8;
-    --mau-the: #2a303b;
+    --mau-chinh: #29d9d5;   /* cyan của repo mẫu, rõ trên nền tối */
+    --mau-chu-nut: #111111;
+    --mau-nen: #111111;
+    --mau-chu: #e6e6e6;
+    --mau-the: #222222;
+    --mau-vien: #3a3a3a;
 }
 
 * {
@@ -25,12 +34,22 @@ html {
     scroll-behavior: smooth; /* cuộn mượt khi bấm menu */
 }
 
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: var(--mau-nen); }
+html::-webkit-scrollbar-thumb { background: var(--mau-chinh); border-radius: 50px; }
+
 body {
     margin: 0;
-    font-family: sans-serif, sans-serif;
+    font-family: var(--font-chu);
     background: var(--mau-nen);
     color: var(--mau-chu);
     line-height: 1.6;
+}
+
+/* Viền focus: người dùng bàn phím biết đang đứng ở đâu */
+:focus-visible {
+    outline: 3px solid var(--mau-chinh);
+    outline-offset: 2px;
 }
 
 /* ----- Lớp dùng chung ----- */
@@ -41,26 +60,42 @@ body {
 }
 
 .tieu-de-muc {
+    font-family: var(--font-chu);
+    font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem);
+    line-height: 1.2;
     color: var(--mau-chinh);
     text-align: center;
-    margin: 0 0 20px;
+    margin: 0 0 24px;
 }
 
 .nut {
-    background: var(--mau-nut);
-    color: #ffffff;
-    border: none;
-    padding: 8px 14px;
-    border-radius: 6px;
+    display: inline-block;
+    background: transparent;
+    color: var(--mau-chinh);
+    border: 2px solid var(--mau-chinh);
+    padding: 8px 22px;
+    border-radius: 50px;     /* bo tròn như repo mẫu */
     cursor: pointer;
     font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    text-decoration: none;
     white-space: nowrap;
-    transition: transform 0.2s, background 0.2s;
+    transition: transform 0.2s, background 0.2s, color 0.2s;
 }
 
 .nut:hover {
-    background: #174f80;
+    background: var(--mau-chinh);
+    color: var(--mau-chu-nut);
     transform: translateY(-2px);
+}
+
+/* Thẻ dùng chung (A, B, C có thể dùng cho tour, chuyến bay, đơn...) */
+.the {
+    background: var(--mau-the);
+    border-radius: var(--bo-goc);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
 }
 
 .loi {
@@ -68,19 +103,31 @@ body {
     font-size: 14px;
 }
 
+body.toi .loi {
+    color: #ff8a80; /* đỏ nhạt hơn để đọc được trên nền tối */
+}
+
 input, select, textarea {
-    padding: 8px;
-    border: 1px solid #aaaaaa;
-    border-radius: 6px;
+    padding: 9px 10px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 10px;
     font-size: 14px;
     font-family: inherit;
+    background: var(--mau-the);
+    color: var(--mau-chu);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--mau-chinh);
 }
 
 /* ----- Section ----- */
 section {
     padding: 50px 0;
-    scroll-margin-top: 110px; /* header có thể cao 2 dòng nên chừa dư */
+    scroll-margin-top: 110px; /* header cao 2 hàng nên chừa dư */
 }
+
+main section { min-height: 100vh; }
 
 /* ----- Header ----- */
 .hd-header {
@@ -88,48 +135,27 @@ section {
     top: 0;
     z-index: 100;
     background: var(--mau-the);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
 
-.hd-thanh {
+/* Dải trên: đồng hồ bên trái, công cụ bên phải */
+.hd-dai {
+    background: var(--mau-nut);
+    color: #ffffff;
+}
+
+.hd-dai-trong {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap; /* màn hình vừa: thanh header tự xuống dòng thay vì vỡ chữ */
-    gap: 8px 15px;
-    min-height: 60px;
+    gap: 10px;
+    min-height: 36px;
 }
 
-.hd-logo {
-    font-weight: bold;
-    font-size: 20px;
-    color: var(--mau-chinh);
-    text-decoration: none;
+.hd-dong-ho {
+    font-size: 13px;
     white-space: nowrap;
-}
-
-.hd-menu {
-    display: flex;
-    gap: 14px;
-}
-
-/* Menu sáng khi xem */
-.hd-menu a.dang-xem {
-    color: var(--mau-chinh);
-    font-weight: bold;
-}
-
-main section { min-height: 100vh; }
-
-/* link menu không bị ngắt thành 2 dòng */
-.hd-menu a {
-    white-space: nowrap;
-    color: var(--mau-chu);
-    text-decoration: none;
-}
-
-.hd-menu a:hover {
-    color: var(--mau-chinh);
+    font-variant-numeric: tabular-nums; /* chữ số rộng bằng nhau, giây nhảy không bị giật */
 }
 
 .hd-cong-cu {
@@ -138,15 +164,102 @@ main section { min-height: 100vh; }
     gap: 8px;
 }
 
-.hd-dong-ho {
-    font-size: 13px;
+/* Nút công cụ trên dải: nhỏ, viền trắng mờ */
+.hd-cong-cu .nut {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    padding: 3px 12px;
+    font-size: 12.5px;
+}
+
+.hd-cong-cu .nut:hover {
+    background: #ffffff;
+    color: #0b3d3f;
+    transform: none;
+}
+
+/* Thanh chính: logo | menu | nút Đặt tour */
+.hd-thanh {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 18px;
+    min-height: 64px;
+}
+
+/* Logo = con tem vàng + chữ */
+.hd-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--mau-chu);
+    text-decoration: none;
     white-space: nowrap;
 }
 
-#hd-nut-menu {
-    display: none; /* chỉ hiện trên điện thoại */
+.hd-logo small {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--mau-chinh);
 }
 
+.hd-logo-tem {
+    display: inline-block;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: var(--mau-nhan);
+    color: #1c2b2d;
+    font-size: 18px;
+    border-radius: 3px;
+    outline: 2px dashed #1c2b2d; /* viền đứt bên trong như mép tem */
+    outline-offset: -5px;
+    transform: rotate(-6deg);
+}
+
+/* Menu: ở giữa, mục đang xem đổi màu + gạch chân vàng */
+.hd-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 18px;
+}
+
+.hd-menu a {
+    white-space: nowrap; /* link menu không bị ngắt thành 2 dòng */
+    color: var(--mau-chu);
+    text-decoration: none;
+    padding: 6px 2px 4px;
+    border-bottom: 3px solid transparent;
+}
+
+.hd-menu a:hover {
+    color: var(--mau-chinh);
+}
+
+/* Tien.js gắn class "dang-xem" cho mục đang xem */
+.hd-menu a.dang-xem {
+    color: var(--mau-chinh);
+    font-weight: 600;
+    border-bottom-color: var(--mau-nhan);
+}
+
+.hd-nut-menu {
+    display: none; /* chỉ hiện trên điện thoại */
+    background: transparent;
+    color: var(--mau-chu);
+    border: 1px solid var(--mau-vien);
+    border-radius: 10px;
+    font-size: 20px;
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+}
+
+/* Nút lên đầu trang: tem vàng nhỏ */
 .ft-len-dau {
     display: none;
     position: fixed;
@@ -156,12 +269,11 @@ main section { min-height: 100vh; }
     line-height: 44px;
     text-align: center;
     text-decoration: none;
-    background: var(--mau-nut);
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-    /* thêm viền tròn */
-    border: 2px solid #28ea5f;
+    font-weight: bold;
+    background: var(--mau-nhan);
+    color: #1c2b2d;
     border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     z-index: 50;
 }
 .ft-len-dau.hien { display: block; }
@@ -171,7 +283,7 @@ main section { min-height: 100vh; }
     background: var(--mau-nut);
     color: #ffffff;
     text-align: center;
-    padding: 20px 0;
+    padding: 28px 0 24px;
 }
 
 .ft-menu a {
@@ -185,6 +297,11 @@ main section { min-height: 100vh; }
     gap: 20px;
 }
 
+/* ----- Giảm chuyển động nếu người dùng yêu cầu ----- */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .nut { transition: none; }
+}
 
 /* ----- Điện thoại (một mốc duy nhất) ----- */
 @media (max-width: 768px) {
@@ -192,23 +309,57 @@ main section { min-height: 100vh; }
         padding: 0 12px;
     }
 
-    /* điện thoại: nút công cụ chỉ hiện emoji, ẩn chữ cho gọn */
+    /* nút công cụ chỉ hiện emoji, ẩn chữ cho gọn */
     .hd-chu {
         display: none;
     }
 
-    #hd-nut-menu {
+    .hd-cong-cu .nut {
+        min-width: 40px;
+        min-height: 32px;
+    }
+
+    .hd-dong-ho {
+        font-size: 12px;
+    }
+
+    .hd-thanh {
+        flex-wrap: wrap;
+        min-height: 56px;
+    }
+
+    .hd-logo {
+        margin-right: auto; /* đẩy nút Đặt tour và ☰ sang phải */
+    }
+
+    .hd-dat {
+        padding: 5px 16px;
+    }
+
+    .hd-nut-menu {
         display: inline-block;
     }
 
-    /* menu ẩn, bấm ☰ thì ban.js thêm class "mo" để hiện dọc */
+    /* menu ẩn, bấm ☰ thì Tien.js thêm class "mo" để hiện dọc */
     .hd-menu {
         display: none;
+        order: 3;
+        flex-basis: 100%;
         flex-direction: column;
-        width: 100%;
+        gap: 0;
+        padding-bottom: 8px;
     }
 
     .hd-menu.mo {
         display: flex;
+    }
+
+    .hd-menu a {
+        padding: 12px 4px;
+        border-bottom: 1px solid var(--mau-vien);
+    }
+
+    .hd-menu a.dang-xem {
+        border-bottom-color: var(--mau-nhan);
     }
 }
