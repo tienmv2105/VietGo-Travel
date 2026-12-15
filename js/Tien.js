@@ -72,6 +72,27 @@ if (typeof document !== "undefined") {
       menu.classList.remove("mo");
     });
   }
+
+  // ----- Tô sáng link menu của mục đang xem -----
+  const theoDoi = new IntersectionObserver(function (ds) {
+    for (let i = 0; i < ds.length; i++) {
+      if (ds[i].isIntersecting) {
+        for (let j = 0; j < dsLink.length; j++) {
+          const dung = dsLink[j].getAttribute("href") === "#" + ds[i].target.id;
+          dsLink[j].classList.toggle("dang-xem", dung);
+        }
+      }
+    }
+  }, { rootMargin: "-50% 0px -50% 0px" }); // chỉ xét vạch giữa màn hình
+
+  const dsMuc = document.querySelectorAll("main section");
+  for (let i = 0; i < dsMuc.length; i++) theoDoi.observe(dsMuc[i]);
+
+  // Nút lên đầu trang (↑) chỉ hiện khi cuộn xuống
+  const nutLenDau = document.querySelector(".ft-len-dau");
+  window.addEventListener("scroll", function () {
+    nutLenDau.classList.toggle("hien", window.scrollY > 250);
+  });
 }
 
 // Chỉ để node chạy test; trình duyệt không có "module" nên bỏ qua dòng này

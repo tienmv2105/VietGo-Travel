@@ -113,6 +113,14 @@ section {
     gap: 14px;
 }
 
+/* Menu sáng khi xem */
+.hd-menu a.dang-xem {
+    color: var(--mau-chinh);
+    font-weight: bold;
+}
+
+main section { min-height: 100vh; }
+
 /* link menu không bị ngắt thành 2 dòng */
 .hd-menu a {
     white-space: nowrap;
@@ -139,6 +147,22 @@ section {
     display: none; /* chỉ hiện trên điện thoại */
 }
 
+.ft-len-dau {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px; /* góc phải dành cho nút chat */
+    width: 44px;
+    line-height: 44px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--mau-nut);
+    color: #ffffff;
+    border-radius: 50%;
+    z-index: 50;
+}
+.ft-len-dau.hien { display: block; }
+
 /* ----- Footer ----- */
 .ft-footer {
     background: var(--mau-nut);
@@ -151,6 +175,13 @@ section {
     color: #ffffff;
     margin: 0 8px;
 }
+
+.ft-cot {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
 
 /* ----- Điện thoại (một mốc duy nhất) ----- */
 @media (max-width: 768px) {

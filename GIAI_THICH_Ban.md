@@ -1,4 +1,4 @@
-# Giải thích phần của Trưởng nhóm ("Bạn")
+# Giải thích phần của Tiến
 
 Phần của mình gồm 4 file: `index.html` (khung, header, footer), `css/chung.css`, `js/data.js`, `js/ban.js`.
 Đọc theo đúng thứ tự trình duyệt chạy: **HTML dựng khung → CSS tô màu → data.js nạp dữ liệu → ban.js gắn hành vi**.

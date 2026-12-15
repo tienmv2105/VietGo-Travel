@@ -1,15 +1,15 @@
 /* DON: chỉ sửa file này cho dat-tour và chatbot */
-.khung {
+#dat-tour .khung {
     display: flex;
     width: 700px;
     flex-wrap: wrap;
     gap: 30px;
     align-items: center;
 }
-.khung h2 {
+#dat-tour .khung h2 {
     width: 600px;
 }
-.khung .container-button {
+#dat-tour .khung .container-button {
     width: 600px;
 }
 
@@ -28,3 +28,10 @@
     margin: 5px;
     vertical-align: middle;
 }
+
+/* CMT (Tien)
+    - Anh Don, 
+    .khung trong c.css đang làm cả trang bị bó 700px. 
+    Anh thêm #dat-tour vào trước cả 3 chỗ .khung để chỉ bó khung dat-tour thôi, 
+    ví dụ #dat-tour .khung {
+*/
