@@ -1,1 +1,79 @@
 /* PHẦN CỦA B: chỉ sửa file này cho chuyen-bay, don-cua-toi */
+/* Mục của B không cần cao 100vh như quy định chung */
+#chuyen-bay {
+    min-height: auto;
+}
+
+/* ===== Form tra cứu ===== */
+.bay-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    align-items: end; /* nút Tìm thẳng hàng với các ô */
+    padding: 22px;
+}
+
+.bay-form label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.bay-form select,
+.bay-form input {
+    width: 100%;
+}
+
+/* ===== Kết quả ===== */
+.bay-ket-qua {
+    margin-top: 24px;
+}
+
+.bay-trong {
+    text-align: center;
+    padding: 20px;
+}
+
+.bay-cuon {
+    overflow-x: auto; /* điện thoại: bảng cuộn ngang thay vì vỡ */
+    background: var(--mau-the);
+    border-radius: var(--bo-goc);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.bay-bang {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bay-bang th,
+.bay-bang td {
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--mau-vien);
+}
+
+.bay-bang th {
+    color: var(--mau-chinh);
+}
+
+.bay-bang tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.bay-bang tbody tr:hover {
+    background: var(--mau-nen);
+}
+
+.bay-gia {
+    font-weight: 700;
+    color: var(--mau-chinh);
+}
+
+/* ===== Điện thoại ===== */
+@media (max-width: 768px) {
+    .bay-form {
+        padding: 16px;
+    }
+}

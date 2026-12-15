@@ -102,7 +102,37 @@
             <!-- PHẦN CỦA B: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Chuyến bay</h2>
-                <p>Tra cứu chuyến bay (B sẽ làm).</p>
+                <form id="bay-form" class="bay-form the" novalidate>
+                    <div>
+                        <label for="bay-tu">Nơi đi</label>
+                        <select id="bay-tu">
+                            <option selected>Hồ Chí Minh</option>
+                            <option>Hà Nội</option>
+                            <option>Đà Nẵng</option>
+                            <option>Phú Quốc</option>
+                            <option>Nha Trang</option>
+                            <option>Đà Lạt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bay-den">Nơi đến</label>
+                        <select id="bay-den">
+                            <option>Hồ Chí Minh</option>
+                            <option selected>Hà Nội</option>
+                            <option>Đà Nẵng</option>
+                            <option>Phú Quốc</option>
+                            <option>Nha Trang</option>
+                            <option>Đà Lạt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bay-ngay">Ngày (không bắt buộc)</label>
+                        <input id="bay-ngay" type="date" min="2026-12-20" max="2027-01-10">
+                    </div>
+                    <button type="submit" class="nut">Tìm</button>
+                </form>
+                <!-- b.js vẽ bảng kết quả vào đây -->
+                <div id="bay-ket-qua" class="bay-ket-qua" aria-live="polite"></div>
             </div>
         </section>
 
