@@ -1,15 +1,14 @@
 /* PHẦN CỦA B: chỉ sửa file này cho chuyen-bay, don-cua-toi */
-/* Mục của B không cần cao 100vh như quy định chung */
-#chuyen-bay {
+#chuyen-bay, #don-cua-toi {
     min-height: auto;
 }
 
-/* ===== Form tra cứu ===== */
+/* ===== 1. Form tra cứu chuyến bay ===== */
 .bay-form {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 16px;
-    align-items: end; /* nút Tìm thẳng hàng với các ô */
+    align-items: end; /* nút Tìm thẳng hàng đáy với các ô nhập */
     padding: 22px;
 }
 
@@ -24,18 +23,19 @@
     width: 100%;
 }
 
-/* ===== Kết quả ===== */
+/* ===== 2. Bảng kết quả chuyến bay ===== */
 .bay-ket-qua {
     margin-top: 24px;
 }
 
-.bay-trong {
+.bay-trong,
+.don-trong {
     text-align: center;
-    padding: 20px;
+    padding: 24px;
 }
 
 .bay-cuon {
-    overflow-x: auto; /* điện thoại: bảng cuộn ngang thay vì vỡ */
+    overflow-x: auto; /* điện thoại: bảng cuộn ngang thay vì tràn khung */
     background: var(--mau-the);
     border-radius: var(--bo-goc);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
@@ -71,9 +71,86 @@
     color: var(--mau-chinh);
 }
 
-/* ===== Điện thoại ===== */
+.bay-nut-dat {
+    padding: 5px 14px;
+    background: var(--mau-chinh);
+    color: var(--mau-chu-nut);
+}
+
+/* ===== 3. Danh sách "Đơn của tôi" ===== */
+.don-luoi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 20px;
+}
+
+.don-the {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 5px solid var(--mau-chinh);
+}
+
+.don-dau {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.don-loai {
+    background: var(--mau-nen);
+    color: var(--mau-chinh);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.don-ma {
+    color: var(--mau-chu);
+    opacity: 0.8;
+}
+
+.don-ten {
+    margin: 0 0 12px;
+    font-size: 1.1rem;
+    color: var(--mau-chinh);
+}
+
+.don-chi-tiet p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+.don-tien {
+    font-weight: 700;
+    color: var(--mau-chinh);
+    font-size: 15px;
+}
+
+.don-nut-huy {
+    margin-top: 16px;
+    align-self: flex-start;
+    border-color: #d32f2f;
+    color: #d32f2f;
+    padding: 5px 16px;
+}
+
+.don-nut-huy:hover {
+    background: #d32f2f;
+    color: #ffffff;
+}
+
+/* ===== 4. Responsive điện thoại (đúng 1 mốc 768px của nhóm) ===== */
 @media (max-width: 768px) {
     .bay-form {
         padding: 16px;
+    }
+
+    .don-luoi {
+        grid-template-columns: 1fr;
     }
 }
