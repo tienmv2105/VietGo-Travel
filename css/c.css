@@ -1,11 +1,16 @@
 /* DON: chỉ sửa file này cho dat-tour và chatbot */
+#dat-tour {
+    width: 1060px;
+    margin: auto;
+}
 #dat-tour .khung {
     display: flex;
     width: 750px;
     flex-wrap: wrap;
     gap: 20px;
-    padding: 20px;
-    align-items: center;
+    padding: 30px;
+    align-items: flex-end;
+    flex-direction: row;
 }
 #dat-tour .khung h2 {
     width: 650px;
@@ -25,6 +30,10 @@
 }
 #dat-tour #thong-tin-tour {
     width: 360px;
+}
+#dat-tour #thong-tin-tour:empty {
+    width: 0;
+    height: 0;
 }
 #dat-tour #thong-tin-tour div {
     display: inline;
@@ -47,10 +56,47 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
 }
+#dat-tour #gia-tien:empty {
+    width: 0;
+    height: 0;
+}
 #dat-tour #gia-tien div {
     display: inline;
     margin: 5px;
     vertical-align: middle;
+}
+#dat-tour #gia-tien span {
+    color: red;
+    font-style: italic;
+    font-weight: bold; 
+}
+
+#dat-tour #thong-tin-dat-tour {
+    border: #1f6fb2 solid;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#dat-tour #hoi-thong-tin:empty {
+    width: 0;
+    height: 0;
+}
+#dat-tour #hoi-thong-tin span {
+    color: red;
+    font-style: italic;
+    font-weight: bold;
+}
+#dat-tour #hoi-thong-tin input[type="text"], input[type="tel"] {
+    width: 200px;
+}
+
+#dat-tour p:only-child {
+    width: 650px;
+    height: 160px;
+    border: #1f6fb2 solid;
+    border-radius: 10px;
+    margin: 5px;
+    text-align: center;
 }
 
 /* CMT (Tien)
