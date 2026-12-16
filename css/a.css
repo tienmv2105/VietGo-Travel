@@ -305,6 +305,15 @@
     font-weight: 600;
 }
 
+.lh-ban-do {
+    display: block;
+    width: 100%;
+    height: 280px;
+    margin-top: 20px;
+    border: 0;
+    border-radius: 10px;
+}
+
 .lh-form input,
 .lh-form textarea {
     width: 100%;
