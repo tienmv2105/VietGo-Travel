@@ -20,6 +20,40 @@ if (typeof document !== "undefined") {
   }
   document.getElementById("tour-danh-sach").innerHTML = htmlTour;
 
+// ===== ANIMATION TOUR KHI CUỘN LÊN / XUỐNG =====
+
+// Lấy 6 khung tour
+const cacTheTour = document.querySelectorAll(".tour-the");
+
+// Theo dõi từng khung tour
+const observerTour = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            // Khi cuộn đến khung tour
+            entry.target.classList.add("tour-hien");
+
+        } else {
+
+            // Khi khung tour ra khỏi màn hình
+            // Xóa class để lần sau animation chạy lại
+            entry.target.classList.remove("tour-hien");
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+// Kích hoạt theo dõi
+cacTheTour.forEach((theTour) => {
+    observerTour.observe(theTour);
+});
+
   // ===== LIÊN HỆ: kiểm tra form khi bấm gửi =====
   document.getElementById("lh-form").addEventListener("submit", function (e) {
     e.preventDefault(); // không cho trình duyệt tự gửi form
@@ -29,6 +63,14 @@ if (typeof document !== "undefined") {
 
 // Tạo chuỗi HTML của 1 thẻ tour (t là 1 phần tử trong mảng tours)
 function veTheTour(t) {
+  const anhTour = {
+    DL01: "dalat",
+    PQ01: "phuquoc",
+    HL01: "halong",
+    SP01: "sapa",
+    DN01: "danang",
+    NT01: "nhatrang"
+  };
   // mỗi ngày trong lịch trình là 1 dòng <li>
   let dsNgay = "";
   for (let i = 0; i < t.lichTrinh.length; i++) {
@@ -37,7 +79,7 @@ function veTheTour(t) {
 
   return `
     <article class="tour-the the">
-      <div class="tour-anh" style="background-color:${t.mau}">
+      <div class="tour-anh ${anhTour[t.id]}" style="background-color:${t.mau}">
         <span class="tour-ngay">${t.soNgay}</span>
         <span class="tour-dia-diem">${t.diaDiem}</span>
       </div>

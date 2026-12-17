@@ -10,14 +10,20 @@
     min-height: calc(100vh - 100px);
     display: flex;
     flex-direction: column;
-    color: #ffffff;
+    color: white;
     position: relative;
     overflow: hidden;
     /* bình minh trên biển: nền xanh đậm → xanh ngọc, thêm quầng vàng mờ ở đáy */
-    background:
+    /* background:
         radial-gradient(ellipse at 50% 125%, rgba(242, 176, 30, 0.55), transparent 60%),
-        linear-gradient(175deg, #06323d 0%, #0a7f7d 100%);
+        linear-gradient(175deg, #06323d 0%, #0a7f7d 100%); */
+    background-image: url("VinhHaLong2.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+
+
 
 /* Dấu bưu điện mờ ở góc phải, chỉ để trang trí */
 #trang-chu::after {
@@ -27,7 +33,7 @@
     top: 12%;
     width: 300px;
     height: 300px;
-    border: 4px dashed rgba(255, 255, 255, 0.22);
+    /* border: 4px dashed rgba(255, 255, 255, 0.22); */
     border-radius: 50%;
     transform: rotate(-12deg);
     pointer-events: none;
@@ -160,13 +166,70 @@
     align-items: start; /* thẻ mở lịch trình không kéo dãn thẻ bên cạnh */
 }
 
-.tour-the {
+/* .tour-the {
     transition: transform 0.25s, box-shadow 0.25s;
 }
 
 .tour-the:hover {
     transform: translateY(-6px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+} */
+
+
+/* ===== ANIMATION TOUR KHI CUỘN ===== */
+
+/* Trạng thái ban đầu: ẩn và nằm thấp hơn */
+.tour-the {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
+}
+
+/* Khi cuộn tới: hiện ra và trượt lên */
+.tour-the.tour-hien {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Tour 1: Đà Lạt */
+.tour-the:nth-child(1) {
+    transition-delay: 0s;
+}
+
+/* Tour 2: Phú Quốc */
+.tour-the:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+/* Tour 3: Hạ Long */
+.tour-the:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* Tour 4: Sapa */
+.tour-the:nth-child(4) {
+    transition-delay: 0.45s;
+}
+
+/* Tour 5: Đà Nẵng */
+.tour-the:nth-child(5) {
+    transition-delay: 0.6s;
+}
+
+/* Tour 6: Nha Trang */
+.tour-the:nth-child(6) {
+    transition-delay: 0.75s;
+}
+
+/* Giữ hiệu ứng hover */
+.tour-the.tour-hien:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+    transition-delay: 0s;
 }
 
 /* Khối màu thay ảnh: màu lấy từ dữ liệu, thêm lớp tối dần xuống đáy cho chữ dễ đọc */
@@ -177,7 +240,41 @@
     flex-direction: column;
     justify-content: space-between;
     color: #ffffff;
-    background-image: linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0));
+    /* background-image: linear-gradient(to top, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0)); */
+    /* background-image: url(DaLat.webp); */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Ảnh Đà Lạt */
+.tour-anh.dalat {
+    background-image: url("../images/DaLat.jpg");
+}
+
+/* Ảnh Phú Quốc */
+.tour-anh.phuquoc {
+    background-image: url("../images/PhuQuoc.jpg");
+}
+
+/* Ảnh Hạ Long */
+.tour-anh.halong {
+    background-image: url("../images/VinhHaLong.jpg");
+}
+
+/* Ảnh Sapa */
+.tour-anh.sapa {
+    background-image: url("../images/Sapa.jpg");
+}
+
+/* Ảnh Đà Nẵng */
+.tour-anh.danang {
+    background-image: url("../images/ba-na-hills.jpg");
+}
+
+/* Ảnh Nha Trang */
+.tour-anh.nhatrang {
+    background-image: url("../images/NhaTrang.jpg");
 }
 
 .tour-ngay {
@@ -315,11 +412,79 @@
     margin: 4px 0 8px;
 }
 
-/* ===== Người dùng chọn giảm chuyển động ===== */
-@media (prefers-reduced-motion: reduce) {
-    .bia-khau-hieu, .bia-mo-ta, .bia-nut { animation: none; }
-    .tour-the { transition: none; }
+/* ===== TOUR SCROLL ANIMATION ===== */
+
+/* Trạng thái ban đầu */
+.tour-the {
+    opacity: 0;
+
+    transform: translateY(50px) scale(0.95);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease;
 }
+
+/* Khi cuộn đến */
+.tour-the.tour-hien {
+    opacity: 1;
+
+    transform: translateY(0) scale(1);
+}
+
+/* Xuất hiện lần lượt */
+.tour-the:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.tour-the:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.tour-the:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.tour-the:nth-child(4) {
+    transition-delay: 0.45s;
+}
+
+.tour-the:nth-child(5) {
+    transition-delay: 0.6s;
+}
+
+.tour-the:nth-child(6) {
+    transition-delay: 0.75s;
+}
+
+/* Khi rời khỏi màn hình: đặt lại ngay */
+.tour-the:not(.tour-hien) {
+    transition-delay: 0s;
+}
+
+/* Hover */
+.tour-the.tour-hien:hover {
+    transform: translateY(-6px) scale(1.02);
+
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
+
+    transition-delay: 0s;
+}
+
+/* Tắt animation nếu người dùng chọn giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+    .tour-the {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .tour-the.tour-hien:hover {
+        transform: none;
+    }
+}
+
 
 /* ===== Điện thoại ===== */
 @media (max-width: 768px) {
