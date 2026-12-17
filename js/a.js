@@ -11,6 +11,7 @@ if (typeof document !== "undefined") {
   }
   document.getElementById("bia-nut-dat").addEventListener("click", function () {
     datTourNay(oChonTour.value);
+    document.getElementById('dat-tour').scrollIntoView();
   });
 
   // ===== TOUR: vẽ các thẻ tour =====
@@ -110,11 +111,26 @@ function hienLichTrinh(id) {
 
 // Bấm "Đặt tour này": nhờ phần của C chọn sẵn tour trong form đặt tour
 function datTourNay(id) {
+<<<<<<< Updated upstream
+  let newOrder = new tourInfo();
+  console.log('Transfer to dat-tour...');
+  newOrder.updateFromCard(id);
+  console.log(newOrder);
+  sessionStorage.setItem('selectedTour', newOrder);
+  // if (typeof chonTour === "function") {
+  //   //chonTour(id);
+  // } else {
+  //   location.hash = "#dat-tour"; // phòng khi chonTour của C chưa có
+  // }
+=======
   if (typeof chonTour === "function") {
-    chonTour(id);
+    let newOrder = new tourInfo;
+    newOrder.updateFromCard(id);
+    //chonTour(id);
   } else {
     location.hash = "#dat-tour"; // phòng khi chonTour của C chưa có
   }
+>>>>>>> Stashed changes
 }
 
 // Hiện hoặc xóa chữ lỗi dưới 1 ô (noiDung rỗng = xóa lỗi)

@@ -35,6 +35,23 @@ class tourInfo {
         }
     }
 
+<<<<<<< Updated upstream
+    updateFromCard() 
+=======
+    updateFromCard(tourId) {
+        for (let i in dbs)
+        {
+            if (dbs[i].id == tourId)
+            {
+                this.id = dbs[i].id;
+                this.loc = dbs[i].diaDiem;
+                this.length = dbs[i].soNgay;
+                this.numBooking = 1;
+            }
+        }
+    }
+>>>>>>> Stashed changes
+
     display() {
         let infoStr = `<form action="" id="dat-tour-form">`;
         for (let i in Object.keys(this))
@@ -374,8 +391,13 @@ function showCompleteBox()
 
 let dbs = tours;
 let order = new tourInfo();
+if (newOrder.id == null)
+{
+    order = newOrder;
+}
 displayOrder();
 displayPrice();
+
 
 document.addEventListener('DOMContentLoaded', e => {
     e.preventDefault;
