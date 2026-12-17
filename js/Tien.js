@@ -104,3 +104,114 @@ if (typeof document !== "undefined") {
 
 // Chỉ để node chạy test; trình duyệt không có "module" nên bỏ qua dòng này
 if (typeof module !== "undefined") module.exports = { chuoiThoiGian };
+
+//DON: add vao de khoi tao order ngay tu dau
+class tourInfo {
+    constructor() {
+        this.id = null;
+        //this.from = "";
+        this.loc = "";
+        this.length = "";
+        this.numBooking = 0;
+    }
+    
+
+    updateFromStorage() {
+        if (sessionStorage.selectedTour)
+        {
+            let info = sessionStorage.getItem('selectedTour');
+            info = JSON.parse(info);
+            this.id = info.id;
+            //this.from = info.from;
+            this.loc = info.loc;
+            this.length = info.length;
+            this.numBooking = info.numBooking;
+        }
+    }
+
+    updateFromForm(formOrder) {
+        for (let i in dbs)
+        {
+            if ((dbs[i].diaDiem == formOrder.loc) && (dbs[i].soNgay == formOrder.length)) //searched and matched database
+            {
+                this.id = dbs[i].id;
+                this.loc = dbs[i].diaDiem;
+                this.length = dbs[i].soNgay;
+                this.numBooking = formOrder.numBooking;
+            }
+        }
+    }
+
+    updateFromCard(tourId) {
+        for (let i in dbs)
+        {
+            if (dbs[i].id == tourId)
+            {
+                this.id = dbs[i].id;
+                this.loc = dbs[i].diaDiem;
+                this.length = dbs[i].soNgay;
+                this.numBooking = 1;
+            }
+        }
+    }
+
+    display() {
+        let infoStr = `<form action="" id="dat-tour-form">`;
+        for (let i in Object.keys(this))
+        {
+            let field = "";
+            switch (i)
+            {
+                case '1': 
+                    field = "Địa điểm";
+                    infoStr += `<div>${field}: </div>
+                                <select name="danh-sach" id="dia-diem">`;
+                    infoStr += populateListLoc(Object.values(this)[i]);
+                    infoStr += `</select>`;
+                    break;
+                case '2': 
+                    field = "Thời gian";
+                    infoStr += `<div>${field}: </div>
+                                <select name="danh-sach" id="thoi-gian">`;
+                    infoStr += populateListLen(Object.values(this)[i]);
+                    infoStr += `</select>`;                    
+                    break;
+                case '3': 
+                    field = "Số người";
+                    infoStr += `<div>${field}: </div>
+                                <input id="so-nguoi" type="number" min="0" value=${Object.values(this)[i]} step="1">`;
+                    break;
+                default: 
+                    field = "NA";
+                    break;
+            }
+            //console.log(field+ " " +Object.values(this)[i]);
+            // if ((i != 0) & (field != "NA"))
+            // {
+
+            //                 // <div>${Object.values(this)[i]}</div>`;                
+            // }
+        }
+        infoStr += `</form>`;
+        return infoStr;
+    }
+
+    fetchPrice() {
+        let infoStr = new String;
+        for (let i in dbs)
+        {
+            if (dbs[i].id == this.id)
+            {
+                let price = dinhDangTien(dbs[i].gia);
+                let total = dinhDangTien(dbs[i].gia*this.numBooking);
+                infoStr = `<div>Giá: </div>
+                            <div>${price}</div>
+                            <div>Số người: </div>
+                            <div>${this.numBooking}</div>
+                            <div>Tổng cộng: </div>
+                            <div id="tong-cong"><span>${total}</span></div>`;
+            }
+        }
+        return infoStr;
+    }
+};

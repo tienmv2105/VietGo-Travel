@@ -1,117 +1,4 @@
 // DON: dat-tour và chatbot
-class tourInfo {
-    constructor() {
-        this.id = null;
-        //this.from = "";
-        this.loc = "";
-        this.length = "";
-        this.numBooking = 0;
-    }
-    
-
-    updateFromStorage() {
-        if (sessionStorage.selectedTour)
-        {
-            let info = sessionStorage.getItem('selectedTour');
-            info = JSON.parse(info);
-            this.id = info.id;
-            //this.from = info.from;
-            this.loc = info.loc;
-            this.length = info.length;
-            this.numBooking = info.numBooking;
-        }
-    }
-
-    updateFromForm(formOrder) {
-        for (let i in dbs)
-        {
-            if ((dbs[i].diaDiem == formOrder.loc) && (dbs[i].soNgay == formOrder.length)) //searched and matched database
-            {
-                this.id = dbs[i].id;
-                this.loc = dbs[i].diaDiem;
-                this.length = dbs[i].soNgay;
-                this.numBooking = formOrder.numBooking;
-            }
-        }
-    }
-
-<<<<<<< Updated upstream
-    updateFromCard() 
-=======
-    updateFromCard(tourId) {
-        for (let i in dbs)
-        {
-            if (dbs[i].id == tourId)
-            {
-                this.id = dbs[i].id;
-                this.loc = dbs[i].diaDiem;
-                this.length = dbs[i].soNgay;
-                this.numBooking = 1;
-            }
-        }
-    }
->>>>>>> Stashed changes
-
-    display() {
-        let infoStr = `<form action="" id="dat-tour-form">`;
-        for (let i in Object.keys(this))
-        {
-            let field = "";
-            switch (i)
-            {
-                case '1': 
-                    field = "Địa điểm";
-                    infoStr += `<div>${field}: </div>
-                                <select name="danh-sach" id="dia-diem">`;
-                    infoStr += populateListLoc(Object.values(this)[i]);
-                    infoStr += `</select>`;
-                    break;
-                case '2': 
-                    field = "Thời gian";
-                    infoStr += `<div>${field}: </div>
-                                <select name="danh-sach" id="thoi-gian">`;
-                    infoStr += populateListLen(Object.values(this)[i]);
-                    infoStr += `</select>`;                    
-                    break;
-                case '3': 
-                    field = "Số người";
-                    infoStr += `<div>${field}: </div>
-                                <input id="so-nguoi" type="number" min="0" value=${Object.values(this)[i]} step="1">`;
-                    break;
-                default: 
-                    field = "NA";
-                    break;
-            }
-            //console.log(field+ " " +Object.values(this)[i]);
-            // if ((i != 0) & (field != "NA"))
-            // {
-
-            //                 // <div>${Object.values(this)[i]}</div>`;                
-            // }
-        }
-        infoStr += `</form>`;
-        return infoStr;
-    }
-
-    fetchPrice() {
-        let infoStr = new String;
-        for (let i in dbs)
-        {
-            if (dbs[i].id == this.id)
-            {
-                let price = dinhDangTien(dbs[i].gia);
-                let total = dinhDangTien(dbs[i].gia*this.numBooking);
-                infoStr = `<div>Giá: </div>
-                            <div>${price}</div>
-                            <div>Số người: </div>
-                            <div>${this.numBooking}</div>
-                            <div>Tổng cộng: </div>
-                            <div id="tong-cong"><span>${total}</span></div>`;
-            }
-        }
-        return infoStr;
-    }
-};
 
 const test = {
     id: "PQ01",
@@ -121,13 +8,16 @@ const test = {
     numBooking: 100
 };
 
-sessionStorage.setItem('selectedTour', JSON.stringify(test));
+//sessionStorage.setItem('selectedTour', JSON.stringify(test));
 
 function displayOrder()
 {
+    removePreviousContent();
     order.updateFromStorage();
+    console.log('Updating new value...');
+    console.log('Return ' + order.id);
     let display = order.display();
-    console.log(display);
+    //console.log(display);
 
     let element = document.getElementById('thong-tin-tour');
     element.innerHTML += display;
@@ -389,12 +279,19 @@ function showCompleteBox()
     element.innerHTML = completeStr;
 };
 
+function removePreviousContent()
+{
+    console.log("Removing content...");
+    let div1 = document.getElementById('thong-tin-tour')
+    div1.innerHTML = ``;
+    div1.style.border = "none";
+    let div2 = document.getElementById('gia-tien')
+    div2.innerHTML = ``;
+    div2.style.border = "none";
+}
+
 let dbs = tours;
 let order = new tourInfo();
-if (newOrder.id == null)
-{
-    order = newOrder;
-}
 displayOrder();
 displayPrice();
 
@@ -408,13 +305,7 @@ document.addEventListener('DOMContentLoaded', e => {
         monitor.booked = c;
         let bookedTour = takeBooking();
 
-        console.log("Removing content...");
-        let div1 = document.getElementById('thong-tin-tour')
-        div1.innerHTML = ``;
-        div1.style.border = "none";
-        let div2 = document.getElementById('gia-tien')
-        div2.innerHTML = ``;
-        div2.style.border = "none";
+        removePreviousContent();
 
         console.log("Removing button...");
         let div3 = document.getElementById('container-button1');

@@ -10,6 +10,7 @@ if (typeof document !== "undefined") {
     oChonTour.innerHTML += '<option value="' + tours[i].id + '">' + tours[i].ten + "</option>";
   }
   document.getElementById("bia-nut-dat").addEventListener("click", function () {
+    console.log('Transfer to dat-tour...');
     datTourNay(oChonTour.value);
     document.getElementById('dat-tour').scrollIntoView();
   });
@@ -110,27 +111,22 @@ function hienLichTrinh(id) {
 }
 
 // Bấm "Đặt tour này": nhờ phần của C chọn sẵn tour trong form đặt tour
+  
+//Khoi tao bien de truyen qua cho C
+let newOrder = new tourInfo();
+
 function datTourNay(id) {
-<<<<<<< Updated upstream
-  let newOrder = new tourInfo();
-  console.log('Transfer to dat-tour...');
+  console.log('Updating order...');
   newOrder.updateFromCard(id);
-  console.log(newOrder);
-  sessionStorage.setItem('selectedTour', newOrder);
+  //write to session storage
+  sessionStorage.setItem('selectedTour', JSON.stringify(newOrder));
+  displayOrder();
+  displayPrice();
   // if (typeof chonTour === "function") {
   //   //chonTour(id);
   // } else {
   //   location.hash = "#dat-tour"; // phòng khi chonTour của C chưa có
   // }
-=======
-  if (typeof chonTour === "function") {
-    let newOrder = new tourInfo;
-    newOrder.updateFromCard(id);
-    //chonTour(id);
-  } else {
-    location.hash = "#dat-tour"; // phòng khi chonTour của C chưa có
-  }
->>>>>>> Stashed changes
 }
 
 // Hiện hoặc xóa chữ lỗi dưới 1 ô (noiDung rỗng = xóa lỗi)
