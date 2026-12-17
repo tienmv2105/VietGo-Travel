@@ -60,7 +60,7 @@
                     <a href="#chuyen-bay" class="nut">Tìm chuyến bay</a>
                 </div>
             </div>
-
+        
             <!-- Chọn nhanh một tour rồi nhảy tới form đặt tour -->
             <div class="khung">
                 <div class="bia-nhanh the">
@@ -99,34 +99,67 @@
             </div>
         </section>
 
-        <section id="chuyen-bay">
+              <section id="chuyen-bay">
             <!-- PHẦN CỦA B: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Chuyến bay</h2>
-                <p>Tra cứu chuyến bay (B sẽ làm).</p>
+                <form id="bay-form" class="bay-form the" novalidate>
+                    <div>
+                        <label for="bay-tu">Nơi đi</label>
+                        <select id="bay-tu">
+                            <option selected>Hồ Chí Minh</option>
+                            <option>Hà Nội</option>
+                            <option>Đà Nẵng</option>
+                            <option>Phú Quốc</option>
+                            <option>Nha Trang</option>
+                            <option>Đà Lạt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bay-den">Nơi đến</label>
+                        <select id="bay-den">
+                            <option>Hồ Chí Minh</option>
+                            <option selected>Hà Nội</option>
+                            <option>Đà Nẵng</option>
+                            <option>Phú Quốc</option>
+                            <option>Nha Trang</option>
+                            <option>Đà Lạt</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bay-ngay">Ngày (không bắt buộc)</label>
+                        <input id="bay-ngay" type="date" min="2026-12-20" max="2027-01-10">
+                    </div>
+                    <button type="submit" class="nut">Tìm</button>
+                </form>
+                <!-- b.js vẽ bảng kết quả vào đây -->
+                <div id="bay-ket-qua" class="bay-ket-qua" aria-live="polite"></div>
             </div>
         </section>
 
-    <section id="dat-tour">
+    <section class="the" id="dat-tour">
     <!-- PHẦN CỦA C: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
         <div class="khung">
             <h2 class="tieu-de-muc">Đặt tour</h2>
             <div id="thong-tin-tour"></div>
             <div id="gia-tien"></div>
             <br>
-            <div class="container-button">
+            <div id="hoi-thong-tin"></div>
+            <div class="container-button" id="container-button1">
                 <button id="dat-tour-button" class="nut">Đặt tour</button>
             </div>
         </div>
     </section>
 
-        <section id="don-cua-toi">
+               <section id="don-cua-toi">
             <!-- PHẦN CỦA B: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
             <div class="khung">
                 <h2 class="tieu-de-muc">Đơn của tôi</h2>
-                <p>Danh sách đơn (B sẽ làm).</p>
+                <!-- b.js sẽ vẽ danh sách đơn đặt tour & vé máy bay vào đây -->
+                <div id="don-danh-sach"></div>
             </div>
         </section>
+
 
         <section id="lien-he">
             <!-- PHẦN CỦA A: chỉ sửa trong section này, gồm cả tiêu đề h2 -->
@@ -138,6 +171,11 @@
                         <li><strong>Địa chỉ</strong>Quận 1, TP. Hồ Chí Minh</li>
                         <li><strong>Điện thoại</strong>0900 000 000</li>
                         <li><strong>Email</strong>xinchao@vietgo.example</li>
+                        <iframe 
+                        class="lh-ban-do"
+                        title="Bản đồ vị trí"
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d29561.608735422655!2d106.69458655221273!3d10.77640205511152!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4649e7ca29%3A0x55f531b6120cae3b!2sSaigon%20Opera%20House!5e0!3m2!1sen!2sus!4v1797405072177!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
                     </ul>
 
                     <form id="lh-form" class="lh-form the" novalidate>
@@ -192,5 +230,6 @@
     <script src="js/b.js"></script>
     <script src="js/a.js"></script>
     <script src="js/c.js"></script>
+    <script src="//code.tidio.co/95plsutow2gsy5en2tzwbb7sf691wmsu.js" async></script>
 </body>
 </html>

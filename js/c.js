@@ -19,7 +19,7 @@ class tourInfo {
             this.loc = info.loc;
             this.length = info.length;
             this.numBooking = info.numBooking;
-        } 
+        }
     }
 
     updateFromForm(formOrder) {
@@ -89,7 +89,7 @@ class tourInfo {
                             <div>Số người: </div>
                             <div>${this.numBooking}</div>
                             <div>Tổng cộng: </div>
-                            <div>${total}</div>`;
+                            <div id="tong-cong"><span>${total}</span></div>`;
             }
         }
         return infoStr;
@@ -200,7 +200,15 @@ function getFormLen()
     let field2 = document.getElementById('thoi-gian');
     let newLen = Array.from(field2).find(value => value.selected).value;
     return newLen;
-}
+};
+function getFormNum()
+{
+    return document.getElementById('so-nguoi').value;
+};
+function getTotal()
+{
+    return document.getElementById('tong-cong').innerText;
+};
 
 function detectChangeLoc()
 {
@@ -275,17 +283,133 @@ function detectChangeNum()
     return changeNum;
 };
 
+function displayAskDetail(tour)
+{
+    let infoStr = `<form action="" id="thong-tin-dat-tour">
+                    <div>Tên: </div>
+                    <input type="text" id="ten-dat-tour" placeholder="Tên bắt đầu bằng chữ in hoa">
+                    <div>Số điện thoại: </div>
+                    <input type="tel" id="dt-dat-tour" placeholder="Điện thoại chỉ gồm số">
+                    <div class="container-button" id="container-button2">
+                        <button id="dat-tour-button2" class="nut">Đặt tour</button>
+                    </div>
+                    </form>`;
+    let tourStr = `<p> Bạn đang đặt tour đi ${tour.loc} trong ${tour.len} cho ${tour.num} 
+                    người với giá siêu rẻ <span>${tour.total}</span></p>`;
+
+    let element = document.getElementById('hoi-thong-tin');
+    element.innerHTML += infoStr + tourStr;
+};
+
+function takeBooking()
+{
+    let bookedTour = new Object();
+    bookedTour.loc = getFormLoc();
+    bookedTour.len = getFormLen();
+    bookedTour.num = getFormNum();
+    bookedTour.total = getTotal();
+    return bookedTour;
+    //let field3 = document.getElementById('so-nguoi');
+    //bookedTour. = Array.from(field2).find(value => value.selected).value;
+};
+
+function validate()
+{
+    let name = document.getElementById('ten-dat-tour').value;
+    let tel = document.getElementById('dt-dat-tour').value;
+    //console.log(name, tel);
+
+    if ((!name) || (!tel))
+    {
+        console.log('User have to enter the fields');
+        return;
+    }
+    
+    for (let i in name)
+    {
+        let check = true;
+        //console.log(name, name[i]);
+        if (i == 0)
+        {
+            check = name[i] == name[i].toUpperCase();
+
+        } else if (name[i-1] == " ")
+        {
+            check = name[i] == name[i].toUpperCase();
+        }
+
+        if (!check)
+        {
+            alert('Tên bắt đầu bằng chữ in hoa');
+            return false;
+        }        
+    }
+
+    let regName = /^[A-Za-z\s]+$/
+    console.log(name);
+    if (!regName.test(name))
+    {
+        alert('Tên chỉ gồm ký tự');
+        return false;
+    }    
+
+    let regTel = /^[0-9]+$/
+    console.log(tel);
+    if (!regTel.test(tel))
+    {
+        alert('Điện thoại chỉ gồm số');
+        return false;
+    }
+
+    return true;
+};
+
+function showCompleteBox()
+{
+    let completeStr = `<p>Bạn đã đặt tour thành công</p>`;
+    let element = document.getElementById('hoi-thong-tin');
+    console.log('Removing info box...');
+    element.innerHTML = completeStr;
+};
+
 let dbs = tours;
 let order = new tourInfo();
 displayOrder();
 displayPrice();
 
-document.addEventListener('DOMContentLoaded', event => {
-    event.preventDefault;
+document.addEventListener('DOMContentLoaded', e => {
+    e.preventDefault;
     let monitor = new Object();
     let booked = document.getElementById('dat-tour-button');
-    booked.addEventListener('click', event => {
-        monitor.booked = event;
+    booked.addEventListener('click', c => {
+        c.preventDefault();
+        monitor.booked = c;
+        let bookedTour = takeBooking();
+
+        console.log("Removing content...");
+        let div1 = document.getElementById('thong-tin-tour')
+        div1.innerHTML = ``;
+        div1.style.border = "none";
+        let div2 = document.getElementById('gia-tien')
+        div2.innerHTML = ``;
+        div2.style.border = "none";
+
+        console.log("Removing button...");
+        let div3 = document.getElementById('container-button1');
+        div3.innerHTML = ``;
+
+        displayAskDetail(bookedTour);
+    });
+
+    let bookingInfo = document.getElementById('hoi-thong-tin');
+    bookingInfo.addEventListener('submit', c => {
+        c.preventDefault();
+        monitor.info = c;
+        let valid = validate();
+        if (valid)
+        {
+            showCompleteBox();
+        }
     });
 
     monitor.loc = detectChangeLoc();
